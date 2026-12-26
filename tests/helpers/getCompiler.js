@@ -1,8 +1,8 @@
-const path = require('path');
+import path from 'path';
 
-const webpack = require('webpack');
+import webpack from 'webpack';
 
-const fixturesDir = path.resolve(__dirname, '..', 'fixtures');
+const fixturesDir = path.resolve(import.meta.dirname, '..', 'fixtures');
 
 const getCompiler = (outputOptions = {}) => {
   const compiler = webpack({
@@ -19,4 +19,4 @@ const getCompiler = (outputOptions = {}) => {
   return compiler;
 };
 
-module.exports = getCompiler;
+export default getCompiler;

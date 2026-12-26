@@ -1,8 +1,11 @@
-const { ValidationError } = require('schema-utils');
-const { noop } = require('lodash');
+import { test, expect } from 'vitest';
+import { ValidationError } from 'schema-utils';
+import lodash from 'lodash';
 
-const MergeJsonPlugin = require('../src');
-const getCompiler = require('./helpers/getCompiler');
+import MergeJsonPlugin from '../src/index.js';
+import getCompiler from './helpers/getCompiler.js';
+
+const { noop } = lodash;
 
 const tests = [
   [

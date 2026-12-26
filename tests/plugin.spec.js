@@ -1,14 +1,15 @@
-const fs = require('fs/promises');
-const path = require('path');
+import fs from 'fs/promises';
+import path from 'path';
 
-const fg = require('fast-glob');
-const _ = require('lodash');
+import { test, expect, vi } from 'vitest';
+import fg from 'fast-glob';
+import _ from 'lodash';
 
-const MergeJsonPlugin = require('../src');
-const getCompiler = require('./helpers/getCompiler');
-const compile = require('./helpers/compile');
+import MergeJsonPlugin from '../src/index.js';
+import getCompiler from './helpers/getCompiler.js';
+import compile from './helpers/compile.js';
 
-const fixturesDir = path.resolve(__dirname, 'fixtures');
+const fixturesDir = path.resolve(import.meta.dirname, 'fixtures');
 const distDir = path.resolve(fixturesDir, 'dist');
 const outFileName = 'merged.json';
 const outFilePath = path.resolve(distDir, outFileName);
@@ -253,7 +254,7 @@ test('should invoke transform function', async () => {
   const files = await getFiles(dirName);
 
   const compiler = getCompiler();
-  const transform = jest.fn().mockResolvedValue({});
+  const transform = vi.fn().mockResolvedValue({});
 
   const options = {
     groups: [{
@@ -263,7 +264,7 @@ test('should invoke transform function', async () => {
     }],
   };
 
-  const mock = jest.fn();
+  const mock = vi.fn();
 
   new MergeJsonPlugin(options).apply(compiler);
   const stats = await compile(compiler);
@@ -282,7 +283,7 @@ test('should invoke transformFile function for every file', async () => {
   const absoluteFilePaths = await getFiles(dirName, true);
 
   const compiler = getCompiler();
-  const transformFile = jest.fn().mockResolvedValue({});
+  const transformFile = vi.fn().mockResolvedValue({});
 
   const options = {
     groups: [{
@@ -292,7 +293,7 @@ test('should invoke transformFile function for every file', async () => {
     }],
   };
 
-  const mock = jest.fn();
+  const mock = vi.fn();
 
   new MergeJsonPlugin(options).apply(compiler);
   const stats = await compile(compiler);
@@ -330,7 +331,7 @@ test('should be able to modify output via transform function', async () => {
   const compiler = getCompiler();
 
   const mockJson = { x: 1 };
-  const transform = jest.fn().mockResolvedValue(mockJson);
+  const transform = vi.fn().mockResolvedValue(mockJson);
 
   const options = {
     groups: [{

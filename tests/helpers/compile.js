@@ -8,4 +8,4 @@ const compile = (compiler) => new Promise((resolve, reject) => {
   });
 });
 
-module.exports = compile;
+export default compile;
